@@ -1,0 +1,14 @@
+[package]
+name = "seedmapr-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["float_roundtrip"] }
+zip = { version = "2", default-features = false, features = ["deflate"] }
+md-5 = "0.10"
+rayon = "1"
+anyhow = "1"
+log = "0.4"

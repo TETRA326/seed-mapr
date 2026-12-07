@@ -1,0 +1,11 @@
+[package]
+name = "seedmapr-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+seedmapr-core = { path = "../core" }
+anyhow = "1"
+png = "0.17"
+rayon = "1"

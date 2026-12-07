@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Seed Mapr</title>
+  </head>
+  <body>
+    <div id="app">
+      <aside id="sidebar">
+        <header class="brand">
+          <span class="logo"></span>
+          <h1>Seed Mapr</h1>
+          <button id="btn-setup" class="ghost" title="Setup">⚙</button>
+        </header>
+
+        <section class="card">
+          <div class="row between">
+            <label class="lbl">Instance</label>
+            <button id="btn-instance" class="link">Change</button>
+          </div>
+          <div id="instance-name" class="value">Vanilla</div>
+          <div id="instance-meta" class="meta"></div>
+        </section>
+
+        <section class="card">
+          <label class="lbl" for="seed">Seed</label>
+          <div class="row">
+            <input id="seed" type="text" spellcheck="false" placeholder="Number or text" />
+            <button id="btn-random" class="ghost" title="Random seed">⟳</button>
+          </div>
+          <div id="world-row" class="row hidden">
+            <select id="world-select"><option value="">Pick a world save…</option></select>
+          </div>
+          <div class="grid2">
+            <div>
+              <label class="lbl" for="version">Version</label>
+              <select id="version">
+                <option value="1.21.1" selected>Java 1.21.1</option>
+              </select>
+            </div>
+            <div>
+              <label class="lbl" for="dimension">Dimension</label>
+              <select id="dimension"></select>
+            </div>
+          </div>
+          <button id="btn-go" class="primary">Show map</button>
+        </section>
+
+        <section class="card">
+          <label class="lbl">Go to</label>
+          <div class="row">
+            <input id="goto-x" type="number" placeholder="X" />
+            <input id="goto-z" type="number" placeholder="Z" />
+            <button id="btn-goto" class="ghost">Go</button>
+          </div>
+          <div class="row toggles">
+            <label class="check"><input id="opt-shade" type="checkbox" checked /> Hillshade</label>
+            <label class="check" title="Show biomes at a fixed height instead of the surface">
+              <input id="opt-ylayer" type="checkbox" /> Y layer
+            </label>
+            <input id="ylayer" type="number" value="0" class="small hidden" />
+          </div>
+        </section>
+
+        <section class="card grow">
+          <div class="tabs">
+            <button class="tab active" data-tab="structures">Structures</button>
+            <button class="tab" data-tab="biomes">Biomes</button>
+            <button class="tab" data-tab="info">Info</button>
+          </div>
+          <input id="filter" type="search" placeholder="Filter…" />
+          <div id="tab-structures" class="tabpane"></div>
+          <div id="tab-biomes" class="tabpane hidden"></div>
+          <div id="tab-info" class="tabpane hidden"></div>
+        </section>
+      </aside>
+
+      <main id="main">
+        <div id="map"></div>
+        <div id="statusbar">
+          <span id="st-pos">X — Z —</span>
+          <span id="st-biome"></span>
+          <span id="st-count"></span>
+          <span id="st-busy" class="hidden">working…</span>
+        </div>
+        <div id="empty" class="empty">
+          <div>
+            <h2>Seed Mapr</h2>
+            <p>Pick an instance and a seed, then press <b>Show map</b>.</p>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <div id="modal" class="modal hidden"><div class="dialog" id="dialog"></div></div>
+    <div id="toast" class="toast hidden"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
